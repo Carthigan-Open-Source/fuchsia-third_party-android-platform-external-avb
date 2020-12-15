@@ -57,10 +57,14 @@ zx_library("avb") {
     "libavb_atx/avb_atx_validate.c",
     "libavb_atx/avb_atx_validate.h",
   ]
-  include_dirs = [ "." ]
   cflags_c = [
     "-DAVB_COMPILATION",
     "-Wno-implicit-int-conversion",
     "-Wno-shorten-64-to-32",
   ]
+  public_configs = [ ":public_include_dirs" ]
+}
+
+config("public_include_dirs") {
+  include_dirs = [ "." ]
 }
