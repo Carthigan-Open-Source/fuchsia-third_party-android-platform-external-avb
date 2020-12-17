@@ -33,6 +33,7 @@
  */
 
 #include "avb_rsa.h"
+
 #include "avb_sha.h"
 #include "avb_util.h"
 #include "avb_vbmeta_image.h"
@@ -185,7 +186,9 @@ static void modpowF4(const IAvbKey* key, uint8_t* inout) {
 
   /* Convert from big endian byte array to little endian word array. */
   for (i = 0; i < (int)key->len; ++i) {
-    uint32_t tmp = (inout[((key->len - 1 - i) * 4) + 0] << 24) |
+    // Explicitly cast to uint32_t for 24-bit shift to avoid fuchsia sanitizer
+    // error that complains it can't be represented in 'int' type.
+    uint32_t tmp = (((uint32_t)inout[((key->len - 1 - i) * 4) + 0]) << 24) |
                    (inout[((key->len - 1 - i) * 4) + 1] << 16) |
                    (inout[((key->len - 1 - i) * 4) + 2] << 8) |
                    (inout[((key->len - 1 - i) * 4) + 3] << 0);
