@@ -4231,7 +4231,7 @@ class AvbTool(object):
     Arguments:
       argv: Pass sys.argv from main.
     """
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(fromfile_prefix_chars='@')
     subparsers = parser.add_subparsers(title='subcommands')
 
     sub_parser = subparsers.add_parser(
