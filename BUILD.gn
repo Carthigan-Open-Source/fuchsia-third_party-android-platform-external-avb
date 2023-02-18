@@ -2,7 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import("//build/zircon/zx_library.gni")
+import("//build/cpp/sdk_source_set.gni")
 
 common_vars = {
   sources = [
@@ -65,9 +65,9 @@ common_vars = {
 }
 
 # SDK library.
-zx_library("avb") {
-  sdk_publishable = true
-  sdk = "source"
+sdk_source_set("avb") {
+  category = "experimental"
+  sdk_name = "avb"
 
   forward_variables_from(common_vars, "*")
 
