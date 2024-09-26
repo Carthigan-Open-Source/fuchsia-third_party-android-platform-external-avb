@@ -69,7 +69,8 @@ common_vars = {
 
 # SDK library.
 sdk_source_set("avb") {
-  category = "experimental"
+  # TODO(https://fxbug.dev/331991540): Determine an appropriate solution for building firmware SDK.
+  category = "firmware_sdk"
   sdk_name = "avb"
 
   forward_variables_from(common_vars, "*")
